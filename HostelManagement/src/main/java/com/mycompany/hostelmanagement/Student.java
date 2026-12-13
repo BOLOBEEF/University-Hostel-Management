@@ -9,5 +9,6 @@ package com.mycompany.hostelmanagement;
  * @author ELFA7L
  */
 public class Student {
-    
+    //test
+    //teast
 }
