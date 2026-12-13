@@ -5,7 +5,7 @@
 package com.mycompany.hostelmanagement;
 
 /**
- *
+ *yooooooo
  * @author ELFA7L
  */
 public class Room {
