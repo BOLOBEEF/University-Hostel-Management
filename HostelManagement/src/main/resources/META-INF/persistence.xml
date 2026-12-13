@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.1" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd">
+  <persistence-unit name="hostelmanagement" transaction-type="RESOURCE_LOCAL">
+    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+    <class>com.mycompany.hostelmanagement.Student</class>
+    <class>com.mycompany.hostelmanagement.Department</class>
+    <class>com.mycompany.hostelmanagement.Block</class>
+    <class>com.mycompany.hostelmanagement.Room</class>
+    <class>com.mycompany.hostelmanagement.Warden</class>
+    <class>com.mycompany.hostelmanagement.Occupation</class>
+    <class>com.mycompany.hostelmanagement.Payment</class>
+    <class>com.mycompany.hostelmanagement.Phone</class>
+
+    <properties>
+      <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/HostelManagement"/>
+      <property name="jakarta.persistence.jdbc.user" value="postgres"/>
+      <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+      <property name="jakarta.persistence.jdbc.password" value="اكتب_الباسوورد_بتاعك_هنا"/>
+      <property name="hibernate.hbm2ddl.auto" value="update"/>
+      <property name="hibernate.show_sql" value="true"/>
+    </properties>
+  </persistence-unit>
+</persistence>
