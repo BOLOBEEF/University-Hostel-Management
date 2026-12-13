@@ -11,4 +11,5 @@ package com.mycompany.hostelmanagement;
 public class Block {
     
     // جيتلك يا عبد المعين علشان اسالك علي شويه حجات كدا  لقيتك يا عبد المعين عاوز تسالني علي شويه حجات كدا
+    // اه
 }
