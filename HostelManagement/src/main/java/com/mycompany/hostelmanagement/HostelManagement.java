@@ -3,6 +3,8 @@
  */
 
 package com.mycompany.hostelmanagement;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
 
 /**
  *
