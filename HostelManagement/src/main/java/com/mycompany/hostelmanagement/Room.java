@@ -7,22 +7,21 @@ import jakarta.persistence.*;
  */
 
 @Entity
-@Table(name = "ROOM")
+@Table(name = "rooms")
 public class Room {
 
     @Id
-    @Column(name = "Room_number")
+    @Column(name = "room_number")
     private int roomNumber;
 
-    @Id
     @ManyToOne
-    @JoinColumn(name = "Block_id", nullable = false)
+    @JoinColumn(name = "block_id", nullable = false)
     private Block block;
 
-    @Column(name = "Room_type", nullable = false, length = 20)
+    @Column(name = "room_type", nullable = false, length = 20)
     private String roomType;
 
-    @Column(name = "Status", nullable = false, length = 20)
+    @Column(name = "status", nullable = false, length = 20)
     private String status;
 
     public Room() {
