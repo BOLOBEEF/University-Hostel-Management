@@ -12,7 +12,7 @@ import java.util.List;
  */
 
 @Entity
-@Table(name = "STUDENT")
+@Table(name = "students")   
 public class Student {
     
     @Id
@@ -41,9 +41,11 @@ public class Student {
     @JoinColumn(name="Department_id") 
     private Department department;
     
+    @Column(name = "Phone_number",length=13)
+    private String phone_number;
     @ElementCollection
     @CollectionTable(
-        name = "PHONE_NUMBER",
+        name = "phones",
         joinColumns = @JoinColumn(name = "student_id")
     )
     @Column(name = "Phone_number")
