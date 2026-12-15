@@ -157,6 +157,20 @@ $$;
 -- SELECT student_id, first_name,stud_balance(student_id) AS balance
 -- FROM students;
 
+--required procedure
+CREATE OR REPLACE PROCEDURE update_room(block IN INT,room_num IN INT,new_stat IN VARCHAR(15))
+LANGUAGE plpgsql
+AS $$
+BEGIN
+	UPDATE rooms 
+	SET status=new_stat
+	where block_id=block AND room_number=room_num;
+END;
+$$;
+
+-- test
+--call update_room(1,101,'Avialable');
+
 -- Adding Data
 INSERT INTO departments (department_id, department_name) VALUES
 (1, 'Computer Science'),
