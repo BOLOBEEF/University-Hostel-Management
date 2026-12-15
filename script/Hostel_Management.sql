@@ -139,6 +139,23 @@ WITH NO DATA;
 -- REFRESH MATERIALIZED VIEW payment_report;
 -- SElECT * FROM payment_report;
 
+CREATE OR REPLACE FUNCTION stud_balance(s_id IN INT)
+RETURNS NUMERIC 
+LANGUAGE plpgsql
+AS $$
+DECLARE 
+	ans NUMERIC;
+BEGIN
+	SELECT COALESCE(SUM(amount_due)-SUM(amount_paid),0) INTO ans
+	FROM payments
+	where student_id=s_id;
+	return ans;
+END;
+$$;
+
+-- test
+-- SELECT student_id, first_name,stud_balance(student_id) AS balance
+-- FROM students;
 
 -- Adding Data
 INSERT INTO departments (department_id, department_name) VALUES
