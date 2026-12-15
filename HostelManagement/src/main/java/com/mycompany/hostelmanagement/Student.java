@@ -3,11 +3,73 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.mycompany.hostelmanagement;
+import jakarta.persistence.*;
+import java.util.ArrayList;
 
 /**
  *
- * @author ELFA7L
+ * @author El_Sha3r
  */
+
+@Entity
+@Table(name = "STUDENT")
 public class Student {
     
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long student_id;
+    
+    @Column(name = "SSN", nullable = false, unique = true)
+    private long ssn;
+    
+    @Column(name = "First_name", nullable = false, length = 100)
+    private String first_name;
+    
+    @Column(name = "Middle_name", nullable = false, length = 100)
+    private String middle_name;
+    
+    @Column(name = "Last_name", nullable = false, length = 100)
+    private String last_name;
+    
+    @Column(name = "Year_of_study", nullable = false)
+    private int year_of_study;
+    
+    @Column(name = "Email", nullable = true, unique = true, length = 100)
+    private String email;
+    
+    @ManyToOne
+    @JoinColumn() // ---------->
+    private Department department;
+    
+    public Student (long ssn, String first_name, String middle_name, String last_name, int year_of_study, String email, Department dept)
+    {
+        this.ssn = ssn;
+        this.first_name = first_name;
+        this.middle_name = middle_name;
+        this.last_name = last_name;
+        this.year_of_study = year_of_study;
+        this.email = email;
+        this.department = dept;
+    }
+    
+    public void set_Student_Id(long id){this.student_id = id;}
+    public long get_student_Id(){return student_id;}
+    
+    public void set_student_FirstName(String name){this.first_name = name;}
+    public String get_student_FirstName(){return first_name;}
+
+    public void set_student_MiddleName(String name){this.middle_name = name;}
+    public String get_student_MiddleName(){return middle_name;}
+    
+    public void set_student_LastName(String name){this.last_name = name;}
+    public String get_student_LastName(){return last_name;}
+    
+    public void set_yearOfStudy(int year){this.year_of_study = year;}
+    public int get_yearOfStudy(){return year_of_study;}
+    
+    public void set_email(String email){this.email = email;}
+    public String get_email(){return email;}
+    
+    public void set_department(Department dept){this.department = dept;}
+    public Department get_department(){return department;}
 }
