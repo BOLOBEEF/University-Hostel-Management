@@ -62,6 +62,45 @@ public class Student {
         this.department = dept;
     }
     
+    public static void insertStudent(EntityManagerFactory emf, String SSN, String first_name, String middle_name, String last_name, int year_of_study, String email, long department_id, String phone)
+    {
+        EntityManager em = emf.createEntityManager();
+        try{
+            em.getTransaction().begin();
+            
+            Department dept = em.find(Department.class, department_id);
+            if(dept == null)
+            {
+                throw new Exception("The Department with ID: " + department_id + ", isn't FOUND!");
+            }
+            
+            
+            Student std = new Student();
+            std.set_Student_SSN(SSN);
+            std.set_student_FirstName(first_name);
+            std.set_student_MiddleName(middle_name);
+            std.set_student_LastName(last_name);
+            std.set_yearOfStudy(year_of_study);
+            std.set_email(email);
+            std.set_department(dept);
+            std.add_phone_number(phone);
+            
+            em.persist(std);
+            em.getTransaction().commit();
+            System.out.println("Student: " + first_name + " " + middle_name + " " + last_name + " is inserted Successfully");
+        }
+        catch (Exception e){
+            if(em.getTransaction().isActive())
+            {
+                em.getTransaction().rollback();
+            }
+            e.printStackTrace();
+        }
+        finally{
+            em.close();
+        }
+    }
+    
     
     public long get_student_Id(){return student_id;}
     
