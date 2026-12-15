@@ -32,7 +32,7 @@ public class Payment {
     private String status;
 
     @ManyToOne
-    @JoinColumn(name = "student_id")
+    @JoinColumn(name = "student_id",nullable=false)
     private Student student;
 
     public Payment() {
@@ -48,7 +48,7 @@ public class Payment {
     }
 
     public static void insertPayment(EntityManagerFactory emf, double amountDue, double amountPaid,
-                                     LocalDate paymentDate, String status, int studentId) {
+                                     LocalDate paymentDate, String status, long studentId) {
         EntityManager em = emf.createEntityManager();
         try {
             em.getTransaction().begin();
