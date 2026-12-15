@@ -11,6 +11,9 @@ package com.mycompany.hostelmanagement;
 public class HostelManagement {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        EntityManagerFactory emf1 = Persistence.createEntityManagerFactory("hostelmanagement");
+        Warden.insertWarden(emf1, 4, "29901011234567", "Ahmed", "Mohamed", "Ali", 1);
+        Warden.insertWarden(emf1, 5, "25441011234567", "Gamal", "Ahmed", "Alaa", 1);
+        emf1.close();
     }
 }
