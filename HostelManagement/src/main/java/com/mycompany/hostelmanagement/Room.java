@@ -5,6 +5,7 @@ import jakarta.persistence.*;
  *
  * @author SHOKRY
  */
+
 @Entity
 @Table(name = "ROOM")
 public class Room {
@@ -46,21 +47,21 @@ public class Room {
         try {
             em.getTransaction().begin();
 
-            // Find the existing Block using its ID
+           
             Block block = em.find(Block.class, blockId);
 
             if (block == null) {
                 throw new Exception("Block with id " + blockId + " not found!");
             }
 
-            // Create and fill the Room
+           
             Room room = new Room();
             room.setRoomNumber(roomNumber);
             room.setRoomType(roomType);
             room.setStatus(status);
             room.setBlock(block);
 
-            // Save the Room and commit the transaction
+           
             em.persist(room);
             em.getTransaction().commit();
 
