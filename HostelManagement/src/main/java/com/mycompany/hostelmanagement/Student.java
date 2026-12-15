@@ -38,7 +38,7 @@ public class Student {
     private String email;
     
     @ManyToOne
-    @JoinColumn() // ---------->
+    @JoinColumn(name="Department_id") // ---------->
     private Department department;
     
     public Student (long ssn, String first_name, String middle_name, String last_name, int year_of_study, String email, Department dept)
