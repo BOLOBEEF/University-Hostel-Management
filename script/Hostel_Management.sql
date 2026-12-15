@@ -122,6 +122,22 @@ JOIN blockS b ON r.block_id=b.block_id
 JOIN wardens w ON w.block_id=b.block_id
 WHERE o.check_out_date IS NULL;
 
+--required materialized view
+CREATE MATERIALIZED VIEW payment_report AS
+SELECT 
+	s.student_id AS id,
+	s.first_name AS student_name,
+	sum(p.amount_due) AS total_due,
+	sum(p.amount_paid) AS total_paid
+FROM students s
+JOIN payments p ON p.student_id=s.student_id
+GROUP BY s.student_id,s.first_name
+WITH NO DATA;
+
+
+--testing
+-- REFRESH MATERIALIZED VIEW payment_report;
+-- SElECT * FROM payment_report;
 
 
 -- Adding Data
