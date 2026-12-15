@@ -171,49 +171,60 @@ $$;
 -- test
 --call update_room(1,101,'Avialable');
 
--- Adding Data
-INSERT INTO departments (department_id, department_name) VALUES
-(1, 'Computer Science'),
-(2, 'Engineering'),
-(3, 'Medicine');
+--required index
+CREATE INDEX idx_payments ON payments(student_id);
+
+
+--fast_test
+-- SELECT * FROM blocks_with_room_count;
+-- SELECT * FROM housing_details;
+-- SELECT * FROM payment_report;
+-- SELECT student_id, first_name, stud_balance(student_id) AS balance FROM students;
+-- CALL update_room(1, 101, 'Available');
+
+-- -- Adding Data
+-- INSERT INTO departments (department_id, department_name) VALUES
+-- (1, 'Computer Science'),
+-- (2, 'Engineering'),
+-- (3, 'Medicine');
  
-INSERT INTO students (student_id, ssn, first_name, middle_name, last_name, year_of_study, phone_number, email, department_id) VALUES
-(1, '30501011234567', 'Ahmed',   'Mohamed', 'Hassan', 1, '01012345678', 'ahmed.hassan@mail.com',   1),
-(2, '30402021234568', 'Omar',    'Khaled',  'Ali',    2, '01123456789', 'omar.ali@mail.com',        2),
-(3, '30303031234569', 'Youssef', 'Ibrahim', 'Samir',  3, '01234567890', 'youssef.samir@mail.com',   3);
+-- INSERT INTO students (student_id, ssn, first_name, middle_name, last_name, year_of_study, phone_number, email, department_id) VALUES
+-- (1, '30501011234567', 'Ahmed',   'Mohamed', 'Hassan', 1, '01012345678', 'ahmed.hassan@mail.com',   1),
+-- (2, '30402021234568', 'Omar',    'Khaled',  'Ali',    2, '01123456789', 'omar.ali@mail.com',        2),
+-- (3, '30303031234569', 'Youssef', 'Ibrahim', 'Samir',  3, '01234567890', 'youssef.samir@mail.com',   3);
  
-INSERT INTO phones (student_id, phone_number) VALUES
-(1, '01012345678'),
-(2, '01123456789'),
-(3, '01234567890');
+-- INSERT INTO phones (student_id, phone_number) VALUES
+-- (1, '01012345678'),
+-- (2, '01123456789'),
+-- (3, '01234567890');
  
-INSERT INTO blocks (block_name, total_floors) VALUES
-('Block A', 4),
-('Block B', 3),
-('Block C', 5);
+-- INSERT INTO blocks (block_name, total_floors) VALUES
+-- ('Block A', 4),
+-- ('Block B', 3),
+-- ('Block C', 5);
  
-INSERT INTO rooms (block_id, room_number, room_type, status) VALUES
-(1, 101, 'Single', 'Occupied'),
-(1, 102, 'Double', 'Available'),
-(1, 103, 'Triple', 'Maintenance'),
-(2, 201, 'Double', 'Occupied'),
-(2, 202, 'Single', 'Available'),
-(2, 203, 'Triple', 'Reserved'),
-(3, 301, 'Triple', 'Occupied'),
-(3, 302, 'Double', 'Available'),
-(3, 303, 'Single', 'Closed');
+-- INSERT INTO rooms (block_id, room_number, room_type, status) VALUES
+-- (1, 101, 'Single', 'Occupied'),
+-- (1, 102, 'Double', 'Available'),
+-- (1, 103, 'Triple', 'Maintenance'),
+-- (2, 201, 'Double', 'Occupied'),
+-- (2, 202, 'Single', 'Available'),
+-- (2, 203, 'Triple', 'Reserved'),
+-- (3, 301, 'Triple', 'Occupied'),
+-- (3, 302, 'Double', 'Available'),
+-- (3, 303, 'Single', 'Closed');
  
-INSERT INTO wardens (warden_id, ssn, first_name, middle_name, last_name, block_id) VALUES
-(1, '27001011234501', 'Mahmoud', 'Adel',  'Fathy', 1),
-(2, '27502021234502', 'Hany',    'Samir', 'Nabil', 2),
-(3, '28003031234503', 'Tarek',   'Sayed', 'Zaki',  3);
+-- INSERT INTO wardens (warden_id, ssn, first_name, middle_name, last_name, block_id) VALUES
+-- (1, '27001011234501', 'Mahmoud', 'Adel',  'Fathy', 1),
+-- (2, '27502021234502', 'Hany',    'Samir', 'Nabil', 2),
+-- (3, '28003031234503', 'Tarek',   'Sayed', 'Zaki',  3);
  
-INSERT INTO occupations (student_id, block_id, room_number, check_in_date, check_out_date) VALUES
-(1, 1, 101, '2026-09-01', NULL),
-(2, 2, 201, '2026-09-05', NULL),
-(3, 3, 301, '2026-02-01', '2026-06-30');
+-- INSERT INTO occupations (student_id, block_id, room_number, check_in_date, check_out_date) VALUES
+-- (1, 1, 101, '2026-09-01', NULL),
+-- (2, 2, 201, '2026-09-05', NULL),
+-- (3, 3, 301, '2026-02-01', '2026-06-30');
  
-INSERT INTO payments (amount_due, amount_paid, payment_date, status, student_id) VALUES
-(500.00, 500.00, '2026-09-02', 'Paid',    1),
-(500.00, 250.00, '2026-09-06', 'Partial', 2),
-(450.00,   0.00, '2026-09-10', 'Unpaid',  3);
+-- INSERT INTO payments (amount_due, amount_paid, payment_date, status, student_id) VALUES
+-- (500.00, 500.00, '2026-09-02', 'Paid',    1),
+-- (500.00, 250.00, '2026-09-06', 'Partial', 2),
+-- (450.00,   0.00, '2026-09-10', 'Unpaid',  3);
