@@ -13,20 +13,20 @@ public class Room {
     @Column(name = "Room_number")
     private int roomNumber;
 
+    @Id
+    @ManyToOne
+    @JoinColumn(name = "Block_id", nullable = false)
+    private Block block;
+
     @Column(name = "Room_type", nullable = false, length = 20)
     private String roomType;
 
     @Column(name = "Status", nullable = false, length = 20)
     private String status;
 
-    @ManyToOne
-    @JoinColumn(name = "Block_id", nullable = false)
-    private Block block;
-
     public Room() {
     }
 
-    // Constructor
     public Room(int roomNumber, String roomType, String status, Block block) {
         this.roomNumber = roomNumber;
         this.roomType = roomType;
@@ -34,7 +34,53 @@ public class Room {
         this.block = block;
     }
 
-    
+    public static void insertRoom(
+            EntityManagerFactory emf,
+            int roomNumber,
+            String roomType,
+            String status,
+            int blockId) {
+
+        EntityManager em = emf.createEntityManager();
+
+        try {
+            em.getTransaction().begin();
+
+            // Find the existing Block using its ID
+            Block block = em.find(Block.class, blockId);
+
+            if (block == null) {
+                throw new Exception("Block with id " + blockId + " not found!");
+            }
+
+            // Create and fill the Room
+            Room room = new Room();
+            room.setRoomNumber(roomNumber);
+            room.setRoomType(roomType);
+            room.setStatus(status);
+            room.setBlock(block);
+
+            // Save the Room and commit the transaction
+            em.persist(room);
+            em.getTransaction().commit();
+
+            System.out.println(
+                    "Room inserted successfully: Room "
+                    + roomNumber + " in Block " + blockId
+            );
+
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+
+            e.printStackTrace();
+
+        } finally {
+            em.close();
+        }
+    }
+
     public int getRoomNumber() {
         return roomNumber;
     }
