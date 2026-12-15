@@ -5,7 +5,7 @@
 package com.mycompany.hostelmanagement;
 import jakarta.persistence.*;
 import java.util.ArrayList;
-
+import java.util.List;
 /**
  *
  * @author El_Sha3r
@@ -38,9 +38,17 @@ public class Student {
     private String email;
     
     @ManyToOne
-    @JoinColumn(name="Department_id") // ---------->
+    @JoinColumn(name="Department_id") 
     private Department department;
     
+    @ElementCollection
+    @CollectionTable(
+        name = "STUDENT_PHONE_NUMBERS",
+        joinColumns = @JoinColumn(name = "student_id")
+    )
+    @Column(name = "phone_number")
+    private List<String> phone_numbers = new ArrayList<>();
+
     public Student (long ssn, String first_name, String middle_name, String last_name, int year_of_study, String email, Department dept)
     {
         this.ssn = ssn;
@@ -72,4 +80,17 @@ public class Student {
     
     public void set_department(Department dept){this.department = dept;}
     public Department get_department(){return department;}
+    
+    
+    public List<String> get_phone_numbers() {
+        return phone_numbers;
+    }
+
+    public void add_phone_number(String phone) {
+        phone_numbers.add(phone);
+    }
+
+    public void remove_phone_number(String phone) {
+        phone_numbers.remove(phone);
+    }
 }
