@@ -20,7 +20,7 @@ public class Student {
     private long student_id;
     
     @Column(name = "SSN", nullable = false, unique = true)
-    private long ssn;
+    private String ssn;
     
     @Column(name = "First_name", nullable = false, length = 100)
     private String first_name;
@@ -43,13 +43,15 @@ public class Student {
     
     @ElementCollection
     @CollectionTable(
-        name = "STUDENT_PHONE_NUMBERS",
+        name = "PHONE_NUMBER",
         joinColumns = @JoinColumn(name = "student_id")
     )
-    @Column(name = "phone_number")
+    @Column(name = "Phone_number")
     private List<String> phone_numbers = new ArrayList<>();
+    
+    public Student() {}
 
-    public Student (long ssn, String first_name, String middle_name, String last_name, int year_of_study, String email, Department dept)
+    public Student (String ssn, String first_name, String middle_name, String last_name, int year_of_study, String email, Department dept)
     {
         this.ssn = ssn;
         this.first_name = first_name;
@@ -60,8 +62,11 @@ public class Student {
         this.department = dept;
     }
     
-    public void set_Student_Id(long id){this.student_id = id;}
+    
     public long get_student_Id(){return student_id;}
+    
+    public void set_Student_SSN(String ssn){this.ssn = ssn;}
+    public String get_Student_SSN(){return ssn;}
     
     public void set_student_FirstName(String name){this.first_name = name;}
     public String get_student_FirstName(){return first_name;}
