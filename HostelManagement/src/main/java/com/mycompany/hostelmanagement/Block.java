@@ -33,6 +33,24 @@ public class Block {
         this.totalFloors = totalFloors;
     }
 
+    public static void insertBlock(EntityManagerFactory emf, String blockName, Integer totalFloors) {
+    EntityManager em = emf.createEntityManager();
+    try {
+        em.getTransaction().begin();
+        Block block = new Block(blockName, totalFloors);
+        em.persist(block);
+        em.getTransaction().commit();
+        System.out.println("Block inserted successfully: " + blockName);
+    } catch (Exception e) {
+        if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+        e.printStackTrace();
+    } finally {
+        em.close();
+    }
+}
+
     public Integer getBlockId() { return blockId; }
     public void setBlockId(Integer blockId) { this.blockId = blockId; }
 
