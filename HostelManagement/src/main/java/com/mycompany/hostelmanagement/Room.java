@@ -11,6 +11,7 @@ import jakarta.persistence.*;
 public class Room {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "room_number")
     private int roomNumber;
 
@@ -18,10 +19,10 @@ public class Room {
     @JoinColumn(name = "block_id", nullable = false)
     private Block block;
 
-    @Column(name = "room_type", nullable = false, length = 20)
+    @Column(name = "room_type", nullable = false, length = 10)
     private String roomType;
 
-    @Column(name = "status", nullable = false, length = 20)
+    @Column(name = "status", length = 15)
     private String status;
 
     public Room() {
