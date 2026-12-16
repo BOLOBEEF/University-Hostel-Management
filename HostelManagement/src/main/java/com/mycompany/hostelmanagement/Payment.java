@@ -1,11 +1,6 @@
-/*
-- Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-- Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.hostelmanagement;
 
 import jakarta.persistence.*;
-import java.time.*;
 
 /**
  *
@@ -25,20 +20,20 @@ public class Payment {
     @Column(name = "amount_paid", nullable = false)
     private double amount_paid;
 
-    @Column(name = "payment_date", nullable = false)
-    private LocalDate payment_date;
+    @Column(name = "payment_date", nullable = false, length = 20)
+    private String payment_date;
 
     @Column(name = "status", nullable = false)
     private String status;
 
     @ManyToOne
-    @JoinColumn(name = "student_id",nullable=false)
+    @JoinColumn(name = "student_id", nullable = false)
     private Student student;
 
     public Payment() {
     }
 
-    public Payment(long payment_id, double amount_due, double amount_paid, LocalDate payment_date, String status, Student student) {
+    public Payment(long payment_id, double amount_due, double amount_paid, String payment_date, String status, Student student) {
         this.payment_id = payment_id;
         this.amount_due = amount_due;
         this.amount_paid = amount_paid;
@@ -48,7 +43,7 @@ public class Payment {
     }
 
     public static void insertPayment(EntityManagerFactory emf, double amountDue, double amountPaid,
-                                     LocalDate paymentDate, String status, long studentId) {
+                                     String paymentDate, String status, long studentId) {
         EntityManager em = emf.createEntityManager();
         try {
             em.getTransaction().begin();
@@ -101,11 +96,11 @@ public class Payment {
         this.amount_paid = amount_paid;
     }
 
-    public LocalDate getPayment_date() {
+    public String getPayment_date() {
         return payment_date;
     }
 
-    public void setPayment_date(LocalDate payment_date) {
+    public void setPayment_date(String payment_date) {
         this.payment_date = payment_date;
     }
 
