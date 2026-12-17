@@ -29,6 +29,10 @@ public class HostelManagement {
         Occupation.insertOccupation(emf, 2L, 201, "2026-09-05", null);
         Payment.insertPayment(emf, 500.00, 500.00, "2026-09-02", "Paid", 1L);
         Payment.insertPayment(emf, 500.00, 250.00, "2026-09-06", "Partial", 2L);
+        Warden.updateWarden(emf, 3, "30001011234567", "Omar", "Khaled", "Ibrahim", 2);
+        Warden.updateWarden(emf, 4, "30101011234567", "Karim", "Tarek", "Samir", 1);
+        Warden.deleteWarden(emf, 3);
+        Warden.deleteWarden(emf, 4);
         System.out.println("Finished");
         emf.close();
     }
