@@ -62,6 +62,59 @@ public class Warden {
     }
     }
     
+//    BONUS UPDATE AND DELETE REQUIREDFUNCTION
+    
+    public static void updateWarden(EntityManagerFactory emf, int wardenId, String ssn,
+                                    String firstName, String midName, String lastName, int blockId) {
+        EntityManager em = emf.createEntityManager();
+        try {
+            em.getTransaction().begin();
+            Warden warden = em.find(Warden.class, wardenId);
+            if (warden == null) {
+                throw new Exception("Warden with id " + wardenId + " not found!");
+            }
+            Block block = em.find(Block.class, blockId);
+            if (block == null) {
+                throw new Exception("Block with id " + blockId + " not found!");
+            }
+            warden.setSsn(ssn);
+            warden.setFirst_name(firstName);
+            warden.setMid_name(midName);
+            warden.setLast_name(lastName);
+            warden.setBlock_id(block);
+            em.getTransaction().commit();
+            System.out.println("Warden updated successfully: " + firstName + " " + lastName);
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            e.printStackTrace();
+        } finally {
+            em.close();
+        }
+    }
+
+    public static void deleteWarden(EntityManagerFactory emf, int wardenId) {
+        EntityManager em = emf.createEntityManager();
+        try {
+            em.getTransaction().begin();
+            Warden warden = em.find(Warden.class, wardenId);
+            if (warden == null) {
+                throw new Exception("Warden with id " + wardenId + " not found!");
+            }
+            em.remove(warden);
+            em.getTransaction().commit();
+            System.out.println("Warden deleted successfully, id: " + wardenId);
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            e.printStackTrace();
+        } finally {
+            em.close();
+        }
+    }
+    
     public int getId() {
         return id;
     }
